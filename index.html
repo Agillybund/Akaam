@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Six Siege: Map Archives</title>
+    
+    <!-- Tailwind CSS for rapid, sleek styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for a tactical UI feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        r6cyan: '#00f0ff',
+                        r6amber: '#ffab00',
+                        r6dark: '#0b0f19',
+                        r6panel: '#111827',
+                        r6border: '#1f2937'
+                    },
+                    fontFamily: {
+                        tactical: ['"Orbitron"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar to match the theme */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="bg-r6dark text-white font-body h-screen flex flex-col overflow-hidden select-none">
+
+    <!-- Header -->
+    <header class="bg-r6panel border-b border-r6border px-6 py-5 flex items-center justify-between shrink-0 shadow-lg shadow-r6cyan/5 z-10 relative overflow-hidden">
+        <!-- Neon top border glow -->
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-r6cyan to-transparent opacity-70"></div>
+        <div class="flex items-center gap-4">
+            <!-- Shield Icon -->
+            <svg class="w-10 h-10 text-r6cyan drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            <div>
+                <h1 class="text-3xl font-tactical font-black tracking-widest uppercase leading-none text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">My R6 Map Guide</h1>
+                <p class="text-xs text-r6cyan tracking-[0.3em] uppercase mt-1 font-bold">So you don't throw my ranked games</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Area -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-80 bg-r6panel border-b md:border-b-0 md:border-r border-r6border flex flex-col shrink-0" id="sidebar-container">
+            <!-- Search Bar -->
+            <div class="p-4 border-b border-r6border bg-r6dark/50">
+                <input type="text" id="map-search" placeholder="Search maps..." class="w-full bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-r6cyan transition-colors font-body text-sm">
+            </div>
+            <!-- Map List -->
+            <div class="flex md:flex-col overflow-x-auto md:overflow-y-auto snap-x md:snap-none flex-1" id="sidebar">
+                <!-- Sidebar items will be injected here by JavaScript -->
+            </div>
+        </aside>
+
+        <!-- Main Content Display -->
+        <section class="flex-1 overflow-y-auto p-4 md:p-8 bg-r6dark" id="main-content-area">
+            <div id="content-display" class="transition-opacity duration-300 opacity-0 w-full max-w-5xl mx-auto">
+                <!-- Map content will be injected here by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Database of Rainbow Six Siege Maps
+        const mapsData = [
+            {
+                id: 'bank',
+                name: 'Bank',
+                location: 'Los Angeles, California',
+                lore: "Basically, this is a giant bank in LA. The lobby is huge, which means you're probably gonna get picked off from the parking garage if you aren't careful. Going down into the vault is super intense because there are no windows and defenders just hide in the darkest corners. It's a really sweaty map but pretty fun if your team actually communicates.",
+                image: 'https://images.unsplash.com/photo-1541359927273-d76820fc43f9?auto=format&fit=crop&w=1200&q=80',
+                sweatLevel: 4,
+                tip: "Always check the parking garage windows before running out of spawn!"
+            },
+            {
+                id: 'consulate',
+                name: 'Consulate',
+                location: 'Abidjan, Ivory Coast',
+                lore: "This map is a giant fancy building with way too many windows. Like, seriously, watch out for spawn peeks because someone is always looking out the top floor at the start of the round. The basement is a maze, and pushing the garage doors is honestly a nightmare unless you bring a hard breacher. We play it all the time in ranked though.",
+                image: 'https://images.unsplash.com/photo-1576085898323-218337e3e43c?auto=format&fit=crop&w=1200&q=80',
+                sweatLevel: 5,
+                tip: "Bring a hard breacher like Thermite or Ace if you are attacking the basement garage."
+            },
+            {
+                id: 'oregon',
+                name: 'Oregon',
+                location: 'Redmond, Oregon',
+                lore: "This map is literally just a creepy old farm compound with a bunker underneath. The basement stairs are the most stressful place in the entire game. Everybody fights over the top floor dorms, and you have to clear it out room by room. It gives major spooky vibes but it's honestly one of the best maps to play with your friends.",
+                image: 'https://images.unsplash.com/photo-1449156561131-77119e8c4ee2?auto=format&fit=crop&w=1200&q=80',
+                sweatLevel: 3,
+                tip: "Use drones to clear out the basement stairs before rushing down there."
+            },
+            {
+                id: 'clubhouse',
+                name: 'Clubhouse',
+                location: 'Hanover, Germany',
+                lore: "This is a biker hangout with a secret basement armory, which is actually super cool. The top floor has this bedroom and money room that are super hard to attack. You have to break the walls from the outside balcony. It's a really good map for playing heavy defenders, but you definitely need to watch out for sneaky flankers in the garage.",
+                image: 'https://images.unsplash.com/photo-1558981001-5864b3250a69?auto=format&fit=crop&w=1200&q=80',
+                sweatLevel: 4,
+                tip: "Defending the basement? Make sure someone is watching the dirt tunnel flank!"
+            },
+            {
+                id: 'chalet',
+                name: 'Chalet',
+                location: 'Courchevel, France',
+                lore: "Imagine a super rich person's ski cabin in the mountains, but a super intense match is going down. The main lobby is giant and trying to cross it without getting spotted is basically impossible. The basement wine cellar is where everyone tries to defend. It looks really pretty with the snow outside, but don't let that fool you, it gets super chaotic.",
+                image: 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=80',
+                sweatLevel: 4,
+                tip: "Watch out for defenders throwing C4 explosives from the kitchen floor down into the basement!"
+            },
+            {
+                id: 'kafe',
+                name: 'Kafe Dostoyevsky',
+                location: 'Moscow, Russia',
+                lore: "This is a super fancy Russian restaurant with three floors. Pushing the third-floor cigar lounge is crazy because attackers usually just drop in through the roof skylight. The bakery on the bottom floor is totally chaotic. You have to be really careful on the stairs because there's always someone hiding there waiting for you.",
+                image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+                sweatLevel: 5,
+                tip: "If you're attacking the top floor, take control of the skylight early to block rotations."
+            }
+        ];
+
+        const sidebar = document.getElementById('sidebar');
+        const contentDisplay = document.getElementById('content-display');
+        const searchInput = document.getElementById('map-search');
+        let currentActiveId = null;
+
+        // Fallback for broken images
+        function imgError(image) {
+            image.onerror = "";
+            image.src = "https://images.unsplash.com/photo-1506452813508-25110eb2dfad?auto=format&fit=crop&w=1000&q=80";
+            return true;
+        }
+
+        // Initialize Application
+        function init() {
+            renderSidebar();
+            
+            // Add event listener for the search bar
+            searchInput.addEventListener('input', (e) => {
+                renderSidebar(e.target.value.toLowerCase());
+            });
+
+            // Select the first map by default
+            if(mapsData.length > 0) {
+                selectMap(mapsData[0].id);
+            }
+        }
+
+        // Render Sidebar Navigation
+        function renderSidebar(filterText = '') {
+            sidebar.innerHTML = '';
+            
+            const filteredMaps = mapsData.filter(map => 
+                map.name.toLowerCase().includes(filterText) || 
+                map.location.toLowerCase().includes(filterText)
+            );
+
+            if (filteredMaps.length === 0) {
+                sidebar.innerHTML = '<div class="p-6 text-gray-500 text-sm text-center">No maps found.</div>';
+                return;
+            }
+            
+            filteredMaps.forEach(map => {
+                const btn = document.createElement('button');
+                btn.id = `btn-${map.id}`;
+                btn.className = `
+                    flex items-center w-64 md:w-full p-4 shrink-0 snap-start
+                    border-b md:border-b border-r6border md:border-l-4 md:border-l-transparent
+                    transition-all duration-300 hover:bg-gray-800/60 text-left cursor-pointer group
+                `;
+                
+                btn.onclick = () => selectMap(map.id);
+                
+                btn.innerHTML = `
+                    <div class="w-16 h-12 rounded overflow-hidden flex-shrink-0 mr-4 border border-gray-700 bg-gray-900 group-hover:border-r6cyan transition-colors">
+                        <img src="${map.image}" alt="${map.name} thumbnail" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity" onerror="imgError(this)">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-tactical font-bold tracking-widest uppercase text-gray-300 group-hover:text-r6cyan transition-colors">${map.name}</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider font-medium">${map.location.split(',')[0]}</span>
+                    </div>
+                `;
+                
+                sidebar.appendChild(btn);
+            });
+        }
+
+        // Handle Map Selection
+        function selectMap(id) {
+            if (currentActiveId === id) return;
+            
+            const map = mapsData.find(m => m.id === id);
+            if (!map) return;
+
+            // Update active state in sidebar
+            if (currentActiveId) {
+                const prevBtn = document.getElementById(`btn-${currentActiveId}`);
+                if (prevBtn) {
+                    prevBtn.classList.remove('bg-gray-800/80', 'md:border-l-r6cyan');
+                    prevBtn.classList.add('md:border-l-transparent');
+                }
+            }
+            
+            const newBtn = document.getElementById(`btn-${id}`);
+            if (newBtn) {
+                newBtn.classList.remove('md:border-l-transparent');
+                newBtn.classList.add('bg-gray-800/80', 'md:border-l-r6cyan');
+                // Scroll button into view on mobile
+                newBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+            
+            currentActiveId = id;
+
+            // Generate difficulty stars HTML
+            let starsHtml = '';
+            for(let i = 0; i < 5; i++) {
+                if (i < map.sweatLevel) {
+                    // Filled active star
+                    starsHtml += `<svg class="w-5 h-5 text-r6amber drop-shadow-[0_0_5px_rgba(255,171,0,0.8)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>`;
+                } else {
+                    // Empty grey star
+                    starsHtml += `<svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>`;
+                }
+            }
+
+            // Animate content change
+            contentDisplay.style.opacity = '0';
+            contentDisplay.style.transform = 'translateY(10px)';
+            contentDisplay.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            
+            setTimeout(() => {
+                contentDisplay.innerHTML = `
+                    <!-- Hero Image Area -->
+                    <div class="relative w-full h-64 md:h-96 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.8)] mb-8 border border-gray-800 group">
+                        <img src="${map.image}" alt="${map.name}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="imgError(this)">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-r6dark via-r6dark/50 to-transparent"></div>
+                        
+                        <!-- Title & Location overlay -->
+                        <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                            <h2 class="text-4xl md:text-6xl font-tactical font-black tracking-widest uppercase text-white drop-shadow-[0_0_10px_rgba(0,240,255,0.3)] mb-2">${map.name}</h2>
+                            <p class="text-r6amber font-bold text-sm md:text-base tracking-[0.2em] uppercase flex items-center gap-2 drop-shadow-md">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                ${map.location}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Lore Data Box -->
+                    <div class="bg-r6panel/80 backdrop-blur-sm p-6 md:p-10 rounded-2xl border border-r6border shadow-2xl relative overflow-hidden">
+                        <!-- Decorative tactical accent -->
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-r6cyan to-r6amber"></div>
+                        
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-gray-800/80 pb-4">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-7 h-7 text-r6cyan drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <h3 class="text-2xl font-tactical font-bold text-white tracking-widest uppercase">My Thoughts on This Map</h3>
+                            </div>
+                            
+                            <!-- Sweat Level Feature -->
+                            <div class="flex items-center gap-2 bg-r6dark px-4 py-2 rounded-lg border border-gray-700">
+                                <span class="text-xs font-tactical text-gray-400 uppercase tracking-widest font-bold">Sweat Level:</span>
+                                <div class="flex">${starsHtml}</div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-300 text-base md:text-lg leading-relaxed tracking-wide font-medium mb-6">
+                            ${map.lore}
+                        </p>
+
+                        <!-- Pro Tip Feature Block -->
+                        <div class="bg-r6dark/80 rounded-lg p-4 border-l-4 border-r6cyan flex gap-4 items-start">
+                            <div class="bg-gray-800 p-2 rounded-md shrink-0">
+                                <svg class="w-6 h-6 text-r6cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-r6cyan font-tactical font-bold uppercase tracking-wider text-sm mb-1">Ranked Pro Tip</h4>
+                                <p class="text-sm text-gray-400 font-medium">${map.tip}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Fade back in
+                contentDisplay.style.opacity = '1';
+                contentDisplay.style.transform = 'translateY(0)';
+            }, 150);
+        }
+
+        // Run the app
+        window.onload = init;
+
+    </script>
+</body>
+</html>
